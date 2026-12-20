@@ -6,7 +6,11 @@ import urllib.error
 from urllib.parse import urlencode
 
 # Primary T-Mobile USA ASN (AS21928); add legacy/regional ASNs here if needed
-ASNS = ["AS21928","4511"]
+ASNS = [
+    "AS21928",
+    "AS4511",
+    "AS30600",
+]
 
 OUTPUT_IPV4 = "allowed_ipv4.txt"
 OUTPUT_IPV6 = "allowed_ipv6.txt"
