@@ -6,10 +6,10 @@ import urllib.error
 from urllib.parse import urlencode
 
 # Primary T-Mobile USA ASN (AS21928); add legacy/regional ASNs here if needed
-ASNS = ["AS21928"]
+ASNS = ["AS21928","4511"]
 
-OUTPUT_IPV4 = "tmobile_ipv4.txt"
-OUTPUT_IPV6 = "tmobile_ipv6.txt"
+OUTPUT_IPV4 = "allowed_ipv4.txt"
+OUTPUT_IPV6 = "allowed_ipv6.txt"
 
 def get_prefixes(asn: str) -> list[str]:
     url = f"https://stat.ripe.net/data/announced-prefixes/data.json?{urlencode({'resource': asn})}"
