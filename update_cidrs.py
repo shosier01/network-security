@@ -2,6 +2,8 @@ import ipaddress
 import json
 import time
 import urllib.request
+import urllib.error
+from urllib.parse import urlencode
 
 # Primary T-Mobile USA ASN (AS21928); add legacy/regional ASNs here if needed
 ASNS = ["AS21928"]
@@ -10,11 +12,24 @@ OUTPUT_IPV4 = "tmobile_ipv4.txt"
 OUTPUT_IPV6 = "tmobile_ipv6.txt"
 
 def get_prefixes(asn: str) -> list[str]:
-    url = f"https://ripe.net{asn}"
+    url = f"https://stat.ripe.net/data/announced-prefixes/data.json?{urlencode({'resource': asn})}"
     req = urllib.request.Request(url, headers={"User-Agent": "UniFi-EDL-Updater/1.0"})
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-        return [p["prefix"] for p in data.get("data", {}).get("prefixes", [])]
+    last_error = None
+
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            prefixes = data.get("data", {}).get("prefixes")
+            if not isinstance(prefixes, list):
+                raise ValueError(f"Unexpected RIPEstat response for {asn}")
+            return [p["prefix"] for p in prefixes if isinstance(p, dict) and p.get("prefix")]
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError) as exc:
+            last_error = exc
+            if attempt < 2:
+                time.sleep(2 ** attempt)
+
+    raise RuntimeError(f"Failed to fetch prefixes for {asn} after 3 attempts") from last_error
 
 def main():
     v4_nets, v6_nets = [], []
