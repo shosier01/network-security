@@ -2,7 +2,7 @@ name: Update Unifi ASN Lists Used for Security Rules
 
 on:
   schedule: 
-    - cron: '15 4 * * *' #Runs daily at 04:15 UTC
+    - cron: '30 * * * *' #Runs at half past each hour.
   workflow_dispatch:   # Allows manual runs from the GitHub Actions tab
 
 permissions:
