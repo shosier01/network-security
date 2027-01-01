@@ -45,7 +45,7 @@ CHECK, CROSS = "M-4 0.5 L-1.2 3.3 L4.2 -3", "M-3.2 -3.2 L3.2 3.2 M3.2 -3.2 L-3.2
 MARKS = {"passed": CHECK, "retried": CHECK, "failed": CROSS, "not_started": CROSS,
          "info": "M-3.5 0 H3.5 M0.5 -3 L3.5 0 L0.5 3", "warning": "M0 -4.5 V0.8 M0 4.2 V4.3"}
 MESSAGE_WIDTH = 80  # Characters that fit on one line of the messages panel
-MAX_MESSAGES = 15  # Most messages drawn for each try; the text version has them all
+MAX_MESSAGES = 15  # Most messages drawn for each try; the full log has them all
 
 def read_asns() -> list[str]:
     """Read the ASNs as text, so this still works if the download script is broken."""
@@ -143,7 +143,7 @@ def timeline(run: dict) -> list[tuple[str, str, str]]:
         if tag == "RETRY" and run["result"] in ("retried", "failed"):
             steps.append(("info", "WAIT", "Waited 10 minutes before trying again"))
         if len(messages) > MAX_MESSAGES:
-            steps.append(("info", tag, f"{len(messages) - MAX_MESSAGES} earlier messages not shown"))
+            steps.append(("info", tag, f"{len(messages) - MAX_MESSAGES} earlier messages are in the full log"))
         for message in messages[-MAX_MESSAGES:]:
             if re.match(r"\w+(Error|Exception)\b", message):
                 kind = "failed"
@@ -297,10 +297,9 @@ def write_page(latest: dict, previous: dict | None) -> str:
         "",
         *problem_lines(latest),
     ]
-    for title, run in (("Latest", latest), ("Previous", previous)):
-        if run:
-            lines += [f"<details>\n<summary><b>{title} messages as text</b> (run #{run['number']})</summary>\n<br>",
-                      "", *message_lines(run), "</details>", ""]
+    if previous:  # The latest run's messages are already in the image
+        lines += [f"<details>\n<summary><b>Previous messages</b> (run #{previous['number']})</summary>\n<br>",
+                  "", *message_lines(previous), "</details>", ""]
     lines.append(f"<!-- run-data {data} -->")
     return "\n".join(lines) + "\n"
 
