@@ -15,14 +15,19 @@ ASNS = [
 OUTPUT_IPV4 = "allowed_ipv4.txt"
 OUTPUT_IPV6 = "allowed_ipv6.txt"
 
+# RIPEstat can be slow to respond, so wait longer and back off between attempts
+REQUEST_TIMEOUT = 60  # seconds
+RETRY_DELAYS = [10, 20, 30]  # seconds to wait after each failed attempt
+
 def get_prefixes(asn: str) -> list[str]:
     url = f"https://stat.ripe.net/data/announced-prefixes/data.json?{urlencode({'resource': asn})}"
     req = urllib.request.Request(url, headers={"User-Agent": "UniFi-EDL-Updater/1.0"})
     last_error = None
+    attempts = len(RETRY_DELAYS) + 1
 
-    for attempt in range(3):
+    for attempt in range(attempts):
         try:
-            with urllib.request.urlopen(req, timeout=20) as resp:
+            with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
             prefixes = data.get("data", {}).get("prefixes")
             if not isinstance(prefixes, list):
@@ -30,10 +35,11 @@ def get_prefixes(asn: str) -> list[str]:
             return [p["prefix"] for p in prefixes if isinstance(p, dict) and p.get("prefix")]
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError) as exc:
             last_error = exc
-            if attempt < 2:
-                time.sleep(2 ** attempt)
+            print(f"{asn}: attempt {attempt + 1} of {attempts} failed: {exc}", flush=True)
+            if attempt < len(RETRY_DELAYS):
+                time.sleep(RETRY_DELAYS[attempt])
 
-    raise RuntimeError(f"Failed to fetch prefixes for {asn} after 3 attempts") from last_error
+    raise RuntimeError(f"Failed to fetch prefixes for {asn} after {attempts} attempts") from last_error
 
 def main():
     v4_nets, v6_nets = [], []

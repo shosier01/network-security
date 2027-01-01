@@ -21,7 +21,15 @@ jobs:
           python-version: '3.12'
 
       - name: Generate CIDR Lists
+        id: generate
+        continue-on-error: true   # A failure here triggers the retry below
         run: python update_cidrs.py
+
+      - name: Wait 10 minutes and retry if the first try failed
+        if: steps.generate.outcome == 'failure'
+        run: |
+          sleep 600
+          python update_cidrs.py
 
       - name: Commit and push if changed
         run: |
