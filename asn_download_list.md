@@ -1,4 +1,4 @@
-<p align="center"><img src="asn_download_list.svg" width="880" alt="Latest. Run 298: Succeeded, started Dec 31, 2026, 11:28:18 PM Eastern, 73 ranges · no change (IPv4), 7 ranges · no change (IPv6). Previous. Run 297: Succeeded, started Dec 31, 2026, 11:10:23 PM Eastern, 73 ranges · no change (IPv4), 7 ranges · no change (IPv6)"></p>
+<p align="center"><img src="app/asn_download_list.svg" width="880" alt="Latest. Run 298: Succeeded, started Dec 31, 2026, 11:28:18 PM Eastern, 73 ranges · no change (IPv4), 7 ranges · no change (IPv6). Previous. Run 297: Succeeded, started Dec 31, 2026, 11:10:23 PM Eastern, 73 ranges · no change (IPv4), 7 ranges · no change (IPv6)"></p>
 
 <div align="center">
 

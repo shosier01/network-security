@@ -36,7 +36,7 @@ jobs:
         id: generate
         continue-on-error: true   # A failure here triggers the retry below
         shell: bash   # Turns on pipefail, so tee doesn't hide a failure
-        run: python update_cidrs.py 2>&1 | tee "$RUNNER_TEMP/first_try.log"
+        run: python app/update_cidrs.py 2>&1 | tee "$RUNNER_TEMP/first_try.log"
 
       - name: Wait 10 minutes and retry if the first try failed
         id: retry
@@ -44,7 +44,7 @@ jobs:
         shell: bash
         run: |
           sleep 600
-          python update_cidrs.py 2>&1 | tee "$RUNNER_TEMP/retry.log"
+          python app/update_cidrs.py 2>&1 | tee "$RUNNER_TEMP/retry.log"
 
       - name: Write job status file
         if: ${{ !cancelled() }}   # Runs whether the job passed or failed
@@ -52,14 +52,14 @@ jobs:
           FIRST_OUTCOME: ${{ steps.generate.outcome }}
           RETRY_OUTCOME: ${{ steps.retry.outcome }}
           TEST_ALERT: ${{ inputs.test_alert }}
-        run: python3 write_job_status.py
+        run: python3 app/write_job_status.py
 
       - name: Commit and push lists and job status
         if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@github.com"
-          git add allowed_ipv4.txt allowed_ipv6.txt asn_download_list.md asn_download_list.svg
+          git add allowed_ipv4.txt allowed_ipv6.txt asn_download_list.md app/asn_download_list.svg
           git diff --staged --quiet || git commit -m "chore: update CIDR lists and job status"
           git pull --rebase -X theirs   # Keep this run's files if main moved meanwhile
           git push

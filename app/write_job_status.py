@@ -2,7 +2,7 @@
 
 Run by .github/workflows/sync-cidrs.yml after every run, pass or fail.
 GitHub removes custom colors and borders from Markdown, so the table and the latest
-run's messages are drawn as an image, asn_download_list.svg. Both files are replaced every time.
+run's messages are drawn as an image, app/asn_download_list.svg. Both files are replaced every time.
 
 If a list changes a lot, or a network returns no ranges, this also writes an alert.
 The workflow posts it as a GitHub issue, which GitHub emails to the repo owner.
@@ -17,10 +17,12 @@ from html import escape
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-DOWNLOAD_SCRIPT = "update_cidrs.py"
+# Paths are from the main folder, one level above this script
+MAIN_FOLDER = Path(__file__).resolve().parent.parent
+DOWNLOAD_SCRIPT = "app/update_cidrs.py"
 LISTS = {"IPv4": "allowed_ipv4.txt", "IPv6": "allowed_ipv6.txt"}
 STATUS_FILE = "asn_download_list.md"
-TABLE_IMAGE = "asn_download_list.svg"
+TABLE_IMAGE = "app/asn_download_list.svg"
 ALERT_PERCENT = 10  # Alert when more than this much of a list changes in one run
 LOCAL_TZ = ZoneInfo("America/New_York")
 TRIGGERS = {"schedule": "Scheduled", "workflow_dispatch": "Manual"}
@@ -350,6 +352,7 @@ def write_page(latest: dict, previous: dict | None) -> str:
     return "\n".join(lines) + "\n"
 
 def main():
+    os.chdir(MAIN_FOLDER)
     latest, previous = current_run(), previous_run()
     Path(TABLE_IMAGE).write_text(draw_table(latest, previous), encoding="utf-8", newline="\n")
     Path(STATUS_FILE).write_text(write_page(latest, previous), encoding="utf-8", newline="\n")

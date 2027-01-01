@@ -1,8 +1,10 @@
 import ipaddress
 import json
+import os
 import time
 import urllib.request
 import urllib.error
+from pathlib import Path
 from urllib.parse import urlencode
 
 # Primary T-Mobile USA ASN (AS21928); add legacy/regional ASNs here if needed
@@ -12,6 +14,8 @@ ASNS = [
     "AS30600", # Metronet IP Network (now T-Mobile)
 ]
 
+# The lists are saved in the main folder, one level above this script
+MAIN_FOLDER = Path(__file__).resolve().parent.parent
 OUTPUT_IPV4 = "allowed_ipv4.txt"
 OUTPUT_IPV6 = "allowed_ipv6.txt"
 
@@ -42,6 +46,7 @@ def get_prefixes(asn: str) -> list[str]:
     raise RuntimeError(f"Failed to fetch prefixes for {asn} after {attempts} attempts") from last_error
 
 def main():
+    os.chdir(MAIN_FOLDER)
     v4_nets, v6_nets = [], []
 
     for asn in ASNS:
