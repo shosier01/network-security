@@ -19,7 +19,7 @@ LISTS = {"IPv4": "allowed_ipv4.txt", "IPv6": "allowed_ipv6.txt"}
 STATUS_FILE = "asn_download_list.md"
 TABLE_IMAGE = "asn_download_list.svg"
 LOCAL_TZ = ZoneInfo("America/New_York")
-TRIGGERS = {"schedule": "Scheduled", "workflow_dispatch": "Started manually"}
+TRIGGERS = {"schedule": "Scheduled", "workflow_dispatch": "Manual"}
 TRACEBACK_NOISE = ("Traceback ", "The above exception", "During handling of")
 RESULTS = {"passed": "Succeeded", "retried": "Passed on retry", "failed": "Failed", "not_started": "Failed"}
 # The latest run's details are kept in a hidden comment so the next run can show them as the previous run
