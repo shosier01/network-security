@@ -5,9 +5,15 @@ on:
     - cron: '0 6,18 * * *' # Runs at 6 AM and 6 PM Eastern
       timezone: "America/New_York"
   workflow_dispatch:   # Allows manual runs from the GitHub Actions tab
+    inputs:
+      test_alert:
+        description: Send a test email alert
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  issues: write   # Alerts are posted as issues, which GitHub emails to the owner
 
 jobs:
   build:
@@ -45,6 +51,7 @@ jobs:
         env:
           FIRST_OUTCOME: ${{ steps.generate.outcome }}
           RETRY_OUTCOME: ${{ steps.retry.outcome }}
+          TEST_ALERT: ${{ inputs.test_alert }}
         run: python3 write_job_status.py
 
       - name: Commit and push lists and job status
@@ -56,3 +63,13 @@ jobs:
           git diff --staged --quiet || git commit -m "chore: update CIDR lists and job status"
           git pull --rebase -X theirs   # Keep this run's files if main moved meanwhile
           git push
+
+      - name: Email an alert if the lists changed a lot
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          [ -f "$RUNNER_TEMP/alert.md" ] || { echo "No alert needed"; exit 0; }
+          gh issue create --repo "$GITHUB_REPOSITORY" --assignee "$OWNER" \
+            --title "$(cat "$RUNNER_TEMP/alert_title.txt")" --body-file "$RUNNER_TEMP/alert.md"

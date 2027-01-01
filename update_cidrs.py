@@ -45,7 +45,10 @@ def main():
     v4_nets, v6_nets = [], []
 
     for asn in ASNS:
-        for prefix in get_prefixes(asn):
+        prefixes = get_prefixes(asn)
+        # write_job_status.py looks for "0 ranges announced" to send an alert
+        print(f"{asn}: {len(prefixes)} ranges announced", flush=True)
+        for prefix in prefixes:
             try:
                 net = ipaddress.ip_network(prefix, strict=False)
                 if net.version == 4:

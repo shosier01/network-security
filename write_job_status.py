@@ -3,6 +3,9 @@
 Run by .github/workflows/sync-cidrs.yml after every run, pass or fail.
 GitHub removes custom colors and borders from Markdown, so the table and the latest
 run's messages are drawn as an image, asn_download_list.svg. Both files are replaced every time.
+
+If a list changes a lot, or a network returns no ranges, this also writes an alert.
+The workflow posts it as a GitHub issue, which GitHub emails to the repo owner.
 """
 import json
 import os
@@ -18,6 +21,7 @@ DOWNLOAD_SCRIPT = "update_cidrs.py"
 LISTS = {"IPv4": "allowed_ipv4.txt", "IPv6": "allowed_ipv6.txt"}
 STATUS_FILE = "asn_download_list.md"
 TABLE_IMAGE = "asn_download_list.svg"
+ALERT_PERCENT = 10  # Alert when more than this much of a list changes in one run
 LOCAL_TZ = ZoneInfo("America/New_York")
 TRIGGERS = {"schedule": "Scheduled", "workflow_dispatch": "Manual"}
 TRACEBACK_NOISE = ("Traceback ", "The above exception", "During handling of")
@@ -66,6 +70,41 @@ def compare_list(name: str) -> list[int]:
     old = set(shown.stdout.split()) if shown.returncode == 0 else set()
     return [len(new), len(new - old), len(old - new)]
 
+def find_alerts(run: dict) -> list[str]:
+    """Return a sentence for each thing about this run that deserves an email."""
+    if run["result"] not in ("passed", "retried"):
+        return []  # A failed run leaves the lists alone
+    alerts = []
+    for label, (total, added, removed) in run["lists"].items():
+        before = total - added + removed
+        percent = 100 * (added + removed) / before if before else (100 if added else 0)
+        if percent > ALERT_PERCENT:
+            alerts.append(f"{label} list changed {percent:.0f}%: {before} ranges before, {total} now "
+                          f"({added} added, {removed} removed)")
+    for message in run["retry"] or run["first_try"]:
+        if empty := re.match(r"(AS\d+): 0 ranges announced", message):
+            alerts.append(f"{empty[1]} returned no ranges. Its number may be wrong, or the network may be retired")
+    return alerts
+
+def write_alert(run: dict, previous: dict | None, folder: Path):
+    """Write the alert's title and text for the workflow to post, if there is a new one."""
+    alerts = [alert for alert in run["alerts"] if alert not in (previous or {}).get("alerts", [])]
+    test = os.environ.get("TEST_ALERT") == "true"
+    if not alerts and not test:
+        return
+    title = f"ASN list alert: {re.split('[:.]', alerts[0])[0]}" if alerts else "ASN list alert: test"
+    owner = os.environ.get("GITHUB_REPOSITORY_OWNER", "")
+    page = "{}/{}/blob/main/{}".format(
+        os.environ.get("GITHUB_SERVER_URL", ""), os.environ.get("GITHUB_REPOSITORY", ""), STATUS_FILE)
+    lines = [f"@{owner} Run #{run['number']} needs a look:" if alerts else f"@{owner} This is a test alert. Nothing is wrong.", ""]
+    lines += [f"- {alert}" for alert in alerts]
+    if alerts:
+        lines += ["", "The new lists are already saved. If you didn't expect this, check the network numbers in "
+                  f"`{DOWNLOAD_SCRIPT}`. Close this issue when you're done."]
+    lines += ["", f"[Run #{run['number']} log]({run['url']}) · [Status page]({page})"]
+    (folder / "alert_title.txt").write_text(title + "\n", encoding="utf-8", newline="\n")
+    (folder / "alert.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+
 def current_run() -> dict:
     env = os.environ
     first, retry = env.get("FIRST_OUTCOME", ""), env.get("RETRY_OUTCOME", "")
@@ -78,7 +117,7 @@ def current_run() -> dict:
     finished = datetime.now(timezone.utc).isoformat()
     event = env.get("GITHUB_EVENT_NAME", "")
     log_dir = Path(env.get("RUNNER_TEMP", "."))
-    return {
+    run = {
         "result": result,
         "started": env.get("JOB_STARTED") or finished,
         "finished": finished,
@@ -91,6 +130,8 @@ def current_run() -> dict:
         "first_try": read_messages(log_dir / "first_try.log"),
         "retry": read_messages(log_dir / "retry.log"),
     }
+    run["alerts"] = find_alerts(run)
+    return run
 
 def previous_run() -> dict | None:
     """Return the run recorded in the existing status file, if there is one."""
@@ -149,6 +190,8 @@ def timeline(run: dict) -> list[tuple[str, str, str]]:
                 kind = "failed"
             elif re.search(r"attempt \d+ of \d+ failed", message):
                 kind = "warning"
+            elif re.match(r"AS\d+: 0 ranges announced", message):
+                kind = "warning"
             else:
                 kind = "passed" if message.startswith("Wrote ") else "info"
             steps.append((kind, tag, message))
@@ -156,6 +199,7 @@ def timeline(run: dict) -> list[tuple[str, str, str]]:
         steps.append(("failed", "DOWNLOAD", "The download script did not run. See the full log."))
     changes = [f"{label}: {describe_changes(*counts[1:]).lower()}" for label, counts in run["lists"].items()]
     steps.append(("info", "LISTS", ", ".join(changes)))
+    steps += [("warning", "ALERT", alert) for alert in run["alerts"]]
     cells = table_cells(run)
     steps.append((run["result"], "FINISH", f"{cells[0]} in {cells[3]}"))
     return steps
@@ -261,6 +305,8 @@ def draw_table(latest: dict, previous: dict | None) -> str:
 
 def problem_lines(run: dict) -> list[str]:
     """Return a colored callout if anything went wrong, or nothing for a clean run."""
+    if run["alerts"]:
+        return ["> [!WARNING]", *(f"> - {alert}" for alert in run["alerts"]), ""]
     if run["result"] == "passed":
         return []
     if run["result"] == "retried":
@@ -307,6 +353,7 @@ def main():
     latest, previous = current_run(), previous_run()
     Path(TABLE_IMAGE).write_text(draw_table(latest, previous), encoding="utf-8", newline="\n")
     Path(STATUS_FILE).write_text(write_page(latest, previous), encoding="utf-8", newline="\n")
+    write_alert(latest, previous, Path(os.environ.get("RUNNER_TEMP", ".")))
     print(f"Wrote {STATUS_FILE} and {TABLE_IMAGE}: {RESULTS[latest['result']]}")
 
 if __name__ == "__main__":
