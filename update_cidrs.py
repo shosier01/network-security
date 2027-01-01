@@ -7,9 +7,9 @@ from urllib.parse import urlencode
 
 # Primary T-Mobile USA ASN (AS21928); add legacy/regional ASNs here if needed
 ASNS = [
-    "AS21928",
-    "AS4511",
-    "AS30600",
+    "AS21928", # T-Mobile IP Network Including 4G/5G devices
+    "AS4511",  # University of Miami and UHealth Miami
+    "AS30600", # Metronet IP Network (now T-Mobile)
 ]
 
 OUTPUT_IPV4 = "allowed_ipv4.txt"
