@@ -52,7 +52,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@github.com"
-          git add allowed_ipv4.txt allowed_ipv6.txt asn_download_list.md
+          git add allowed_ipv4.txt allowed_ipv6.txt asn_download_list.md asn_download_list.svg
           git diff --staged --quiet || git commit -m "chore: update CIDR lists and job status"
           git pull --rebase -X theirs   # Keep this run's files if main moved meanwhile
           git push
