@@ -13,8 +13,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Record start time
+        run: echo "JOB_STARTED=$(date -u +%Y-%m-%dT%H:%M:%S+00:00)" >> "$GITHUB_ENV"
+
       - name: Checkout repository
         uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}   # Latest code, even when re-running an old run
 
       - name: Setup Python
         uses: actions/setup-python@v6
@@ -24,18 +29,30 @@ jobs:
       - name: Generate CIDR Lists
         id: generate
         continue-on-error: true   # A failure here triggers the retry below
-        run: python update_cidrs.py
+        shell: bash   # Turns on pipefail, so tee doesn't hide a failure
+        run: python update_cidrs.py 2>&1 | tee "$RUNNER_TEMP/first_try.log"
 
       - name: Wait 10 minutes and retry if the first try failed
+        id: retry
         if: steps.generate.outcome == 'failure'
+        shell: bash
         run: |
           sleep 600
-          python update_cidrs.py
+          python update_cidrs.py 2>&1 | tee "$RUNNER_TEMP/retry.log"
 
-      - name: Commit and push if changed
+      - name: Write job status file
+        if: ${{ !cancelled() }}   # Runs whether the job passed or failed
+        env:
+          FIRST_OUTCOME: ${{ steps.generate.outcome }}
+          RETRY_OUTCOME: ${{ steps.retry.outcome }}
+        run: python3 write_job_status.py
+
+      - name: Commit and push lists and job status
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@github.com"
-          git add allowed_ipv4.txt allowed_ipv6.txt
-          git diff --staged --quiet || git commit -m "chore: update CIDR lists"
+          git add allowed_ipv4.txt allowed_ipv6.txt asn_download_list.md
+          git diff --staged --quiet || git commit -m "chore: update CIDR lists and job status"
+          git pull --rebase -X theirs   # Keep this run's files if main moved meanwhile
           git push
