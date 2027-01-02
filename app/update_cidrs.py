@@ -12,6 +12,15 @@ ASNS = [
     "AS21928", # T-Mobile IP Network Including 4G/5G devices
     "AS4511",  # University of Miami and UHealth Miami
     "AS30600", # Metronet IP Network (now T-Mobile)
+    "AS17133", # T-Mobile Fiber and fixed-line residential internet
+    "AS6614",  # Former UScellular consumer wireless infrastructure
+    "AS18933", # Enterprise and MPLS transit (acquired from UScellular)
+    "AS22140", # Secondary/auxiliary T-Mobile USA network block
+    "AS1239",  # Legacy SprintLink backbone (often still seen in historical or enterprise transit records)
+    "AS32997", # Metro by T-Mobile (inactive in BGP; traffic routes via AS21928)
+    "AS16586", # Legacy Clearwire / Sprint wireless block (inactive)
+    "AS10728", # Reserved/unannounced T-Mobile USA ASN
+    "AS13644", # Reserved/unannounced T-Mobile USA ASN
 ]
 
 # The lists are saved in the main folder, one level above this script
