@@ -23,6 +23,14 @@ ASNS = [
     "AS13644", # Reserved/unannounced T-Mobile USA ASN
 ]
 
+# Private and internal ranges, always written first in the IPv4 list, in this order
+PRIVATE_IPV4 = [
+    "192.168.0.0/16",  # Private networks
+    "10.0.0.0/8",      # Private networks
+    "172.16.0.0/12",   # Private networks
+    "127.0.0.0/8",     # Loopback (the device itself)
+]
+
 # The lists are saved in the main folder, one level above this script
 MAIN_FOLDER = Path(__file__).resolve().parent.parent
 OUTPUT_IPV4 = "allowed_ipv4.txt"
@@ -73,7 +81,10 @@ def main():
                 continue
         time.sleep(0.2)
 
-    collapsed_v4 = list(ipaddress.collapse_addresses(v4_nets))
+    # Private ranges go first; skip any announced range they already cover
+    private_v4 = [ipaddress.ip_network(r) for r in PRIVATE_IPV4]
+    public_v4 = [n for n in v4_nets if not any(n.subnet_of(p) for p in private_v4)]
+    collapsed_v4 = private_v4 + list(ipaddress.collapse_addresses(public_v4))
     collapsed_v6 = list(ipaddress.collapse_addresses(v6_nets))
 
     with open(OUTPUT_IPV4, "w") as f:
@@ -82,7 +93,7 @@ def main():
     with open(OUTPUT_IPV6, "w") as f:
         f.write("\n".join(str(n) for n in collapsed_v6) + "\n")
 
-    print(f"Wrote {len(collapsed_v4)} IPv4 and {len(collapsed_v6)} IPv6 CIDRs.")
+    print(f"Wrote {len(collapsed_v4)} IPv4 ({len(private_v4)} private) and {len(collapsed_v6)} IPv6 CIDRs.")
 
 if __name__ == "__main__":
     main()
