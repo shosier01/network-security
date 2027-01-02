@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1594" width="880" height="1594" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1556" width="880" height="1556" role="img">
 <title>ASN download status: Succeeded</title>
 <style>
   .page{fill:#ffffff;stroke:#d0d7de} .tile{fill:#f4f8fc;stroke:#dbe5ef} .head{fill:#e3ecf5}
@@ -15,8 +15,8 @@
     .track{stroke:#3d4c5e} .rule2{stroke:#56657a} text{fill:#e6edf3} .muted{fill:#9aa7b4} .white{fill:#ffffff} .soft{fill:#d6e8f7}
   }
 </style>
-<defs><linearGradient id="band" x1="0" x2="1"><stop offset="0" stop-color="#10294a"/><stop offset=".6" stop-color="#1660a8"/><stop offset="1" stop-color="#118c95"/></linearGradient><clipPath id="round"><rect x="1" y="1" width="878" height="1592" rx="14"/></clipPath></defs>
-<rect x="1" y="1" width="878" height="1592" rx="14" class="page"/>
+<defs><linearGradient id="band" x1="0" x2="1"><stop offset="0" stop-color="#10294a"/><stop offset=".6" stop-color="#1660a8"/><stop offset="1" stop-color="#118c95"/></linearGradient><clipPath id="round"><rect x="1" y="1" width="878" height="1554" rx="14"/></clipPath></defs>
+<rect x="1" y="1" width="878" height="1554" rx="14" class="page"/>
 <g clip-path="url(#round)"><rect width="880" height="92" fill="url(#band)"/><circle cx="800" cy="6" r="92" fill="#fff" fill-opacity=".05"/><circle cx="850" cy="80" r="70" fill="#fff" fill-opacity=".05"/></g>
 <path d="M45 24 L63 30 V46 C63 57 55 64 45 69 C35 64 27 57 27 46 V30 Z" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-width="2"/><path d="M37.500 46 L43 51.500 L53 40.500" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="80" y="43" class="white" font-size="24" font-weight="700">ASN Download Status</text>
@@ -25,12 +25,12 @@
 <text x="724" y="51" font-size="14" font-weight="600" style="fill:#1f2933">Succeeded</text>
 <rect x="24" y="112" width="196" height="100" rx="8" class="tile"/><path d="M32 112 H212" stroke="#1a9c55" stroke-width="4" stroke-linecap="round"/>
 <text x="40" y="140" class="label muted" >LAST RUN</text>
-<text x="40" y="171" class="big" >11:01 PM</text>
-<text x="40" y="195" class="small muted" >Fri, Jan 1, 2027</text>
+<text x="40" y="171" class="big" >6:01 AM</text>
+<text x="40" y="195" class="small muted" >Sat, Jan 2, 2027</text>
 <rect x="236" y="112" width="196" height="100" rx="8" class="tile"/><path d="M244 112 H424" stroke="#1f7ae0" stroke-width="4" stroke-linecap="round"/>
 <text x="252" y="140" class="label muted" >IPv4 RANGES</text>
-<text x="252" y="171" class="big" >92</text>
-<text x="252" y="195" class="small muted" >19 added</text>
+<text x="252" y="171" class="big" >96</text>
+<text x="252" y="195" class="small muted" >No change</text>
 <rect x="448" y="112" width="196" height="100" rx="8" class="tile"/><path d="M456 112 H636" stroke="#13a3a3" stroke-width="4" stroke-linecap="round"/>
 <text x="464" y="140" class="label muted" >IPv6 RANGES</text>
 <text x="464" y="171" class="big" >7</text>
@@ -47,7 +47,7 @@
 <rect x="176" y="228" width="340" height="344" class="latest"/>
 <path d="M176 228 H516" class="rule"/><path d="M516 228 H856" class="rule2"/>
 <text x="38" y="244" class="label muted" >DETAIL</text>
-<text x="194" y="244" class="label" >LATEST · RUN #301</text>
+<text x="194" y="244" class="label" >LATEST · RUN #302</text>
 <text x="534" y="244" class="label muted" >PREVIOUS · RUN #301</text>
 <text x="38" y="277" class="cell muted" >Result</text>
 <path d="M24 292 H856" class="line"/>
@@ -66,26 +66,26 @@
 <text x="38" y="557" class="cell muted" >IPv6 list</text>
 <g transform="translate(203 272)"><circle r="9" fill="#1a9c55"/><path d="M-4 0.5 L-1.2 3.3 L4.2 -3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
 <text x="220" y="277" class="cell strong" >Succeeded</text>
-<text x="194" y="317" class="cell strong" >Jan 1, 2027, 11:01:24 PM</text>
-<text x="194" y="357" class="cell strong" >Jan 1, 2027, 11:01:52 PM</text>
-<text x="194" y="397" class="cell strong" >28 sec</text>
+<text x="194" y="317" class="cell strong" >Jan 2, 2027, 6:01:49 AM</text>
+<text x="194" y="357" class="cell strong" >Jan 2, 2027, 6:02:33 AM</text>
+<text x="194" y="397" class="cell strong" >44 sec</text>
 <text x="194" y="437" class="cell strong" >Scheduled</text>
 <text x="194" y="477" class="cell strong" >AS21928, AS4511, AS30600 +9 more</text>
-<text x="194" y="517" class="cell strong" >92 ranges · 19 added</text>
+<text x="194" y="517" class="cell strong" >96 ranges · no change</text>
 <text x="194" y="557" class="cell strong" >7 ranges · no change</text>
 <g transform="translate(543 272)"><circle r="9" fill="#1a9c55"/><path d="M-4 0.5 L-1.2 3.3 L4.2 -3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
 <text x="560" y="277" class="cell" >Succeeded</text>
-<text x="534" y="317" class="cell" >Jan 1, 2027, 6:01:55 PM</text>
-<text x="534" y="357" class="cell" >Jan 1, 2027, 6:02:05 PM</text>
-<text x="534" y="397" class="cell" >10 sec</text>
+<text x="534" y="317" class="cell" >Jan 1, 2027, 11:01:24 PM</text>
+<text x="534" y="357" class="cell" >Jan 1, 2027, 11:01:52 PM</text>
+<text x="534" y="397" class="cell" >28 sec</text>
 <text x="534" y="437" class="cell" >Scheduled</text>
-<text x="534" y="477" class="cell" >AS21928, AS4511, AS30600</text>
-<text x="534" y="517" class="cell" >73 ranges · no change</text>
+<text x="534" y="477" class="cell" >AS21928, AS4511, AS30600 +9 more</text>
+<text x="534" y="517" class="cell" >92 ranges · 19 added</text>
 <text x="534" y="557" class="cell" >7 ranges · no change</text>
 <path d="M24 572 H856" class="rule2" style="stroke-width:1.5"/>
 <rect x="24" y="596" width="832" height="24" class="head"/>
 <path d="M24 596 H856" class="rule"/>
-<text x="38" y="612" class="label" >MESSAGES · RUN #301</text>
+<text x="38" y="612" class="label" >MESSAGES · RUN #302</text>
 <rect x="24" y="620" width="832" height="38" class="stripe"/>
 <rect x="24" y="696" width="832" height="38" class="stripe"/>
 <rect x="24" y="772" width="832" height="38" class="stripe"/>
@@ -94,14 +94,14 @@
 <rect x="24" y="1000" width="832" height="38" class="stripe"/>
 <rect x="24" y="1076" width="832" height="38" class="stripe"/>
 <rect x="24" y="1152" width="832" height="38" class="stripe"/>
-<rect x="24" y="1228" width="832" height="56" class="stripe"/>
-<rect x="24" y="1340" width="832" height="56" class="stripe"/>
-<rect x="24" y="1452" width="832" height="56" class="stripe"/>
-<path d="M47 639 V1527" class="track"/>
+<rect x="24" y="1246" width="832" height="56" class="stripe"/>
+<rect x="24" y="1358" width="832" height="56" class="stripe"/>
+<rect x="24" y="1470" width="832" height="38" class="stripe"/>
+<path d="M47 639 V1489" class="track"/>
 <g transform="translate(47 639)"><circle r="9" fill="#1f7ae0"/><path d="M-3.5 0 H3.5 M0.5 -3 L3.5 0 L0.5 3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
 <rect x="70" y="629" width="88" height="20" rx="10" fill="#1f7ae0" fill-opacity=".16"/>
 <text x="114" y="643" class="label" text-anchor="middle" style="font-size:10px">START</text>
-<text x="194" y="644" class="mono" >Scheduled run started at 11:01:24 PM</text>
+<text x="194" y="644" class="mono" >Scheduled run started at 6:01:49 AM</text>
 <path d="M24 658 H856" class="line"/>
 <g transform="translate(47 677)"><circle r="9" fill="#1f7ae0"/><path d="M-3.5 0 H3.5 M0.5 -3 L3.5 0 L0.5 3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
 <rect x="70" y="667" width="88" height="20" rx="10" fill="#1f7ae0" fill-opacity=".16"/>
@@ -166,52 +166,47 @@
 <g transform="translate(47 1133)"><circle r="9" fill="#1a9c55"/><path d="M-4 0.5 L-1.2 3.3 L4.2 -3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
 <rect x="70" y="1123" width="88" height="20" rx="10" fill="#1a9c55" fill-opacity=".16"/>
 <text x="114" y="1137" class="label" text-anchor="middle" style="font-size:10px">FIRST TRY</text>
-<text x="194" y="1138" class="mono" >Wrote 92 IPv4 and 7 IPv6 CIDRs.</text>
+<text x="194" y="1138" class="mono" >Wrote 96 IPv4 (4 private) and 7 IPv6 CIDRs.</text>
 <path d="M24 1152 H856" class="line"/>
 <g transform="translate(47 1171)"><circle r="9" fill="#1f7ae0"/><path d="M-3.5 0 H3.5 M0.5 -3 L3.5 0 L0.5 3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
 <rect x="70" y="1161" width="88" height="20" rx="10" fill="#1f7ae0" fill-opacity=".16"/>
 <text x="114" y="1175" class="label" text-anchor="middle" style="font-size:10px">LISTS</text>
-<text x="194" y="1176" class="mono" >IPv4: 19 added, IPv6: no change</text>
+<text x="194" y="1176" class="mono" >IPv4: no change, IPv6: no change</text>
 <path d="M24 1190 H856" class="line"/>
 <g transform="translate(47 1209)"><circle r="9" fill="#c98a04"/><path d="M0 -4.5 V0.8 M0 4.2 V4.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
 <rect x="70" y="1199" width="88" height="20" rx="10" fill="#c98a04" fill-opacity=".16"/>
 <text x="114" y="1213" class="label" text-anchor="middle" style="font-size:10px">ALERT</text>
-<text x="194" y="1214" class="mono" >IPv4 list changed 26%: 73 ranges before, 92 now (19 added, 0 removed)</text>
-<path d="M24 1228 H856" class="line"/>
-<g transform="translate(47 1247)"><circle r="9" fill="#c98a04"/><path d="M0 -4.5 V0.8 M0 4.2 V4.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
-<rect x="70" y="1237" width="88" height="20" rx="10" fill="#c98a04" fill-opacity=".16"/>
-<text x="114" y="1251" class="label" text-anchor="middle" style="font-size:10px">ALERT</text>
-<text x="194" y="1252" class="mono" >AS1239 returned no ranges. Its number may be wrong, or the network may be</text>
-<text x="194" y="1270" class="mono" >retired</text>
-<path d="M24 1284 H856" class="line"/>
-<g transform="translate(47 1303)"><circle r="9" fill="#c98a04"/><path d="M0 -4.5 V0.8 M0 4.2 V4.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
-<rect x="70" y="1293" width="88" height="20" rx="10" fill="#c98a04" fill-opacity=".16"/>
-<text x="114" y="1307" class="label" text-anchor="middle" style="font-size:10px">ALERT</text>
-<text x="194" y="1308" class="mono" >AS32997 returned no ranges. Its number may be wrong, or the network may be</text>
-<text x="194" y="1326" class="mono" >retired</text>
-<path d="M24 1340 H856" class="line"/>
-<g transform="translate(47 1359)"><circle r="9" fill="#c98a04"/><path d="M0 -4.5 V0.8 M0 4.2 V4.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
-<rect x="70" y="1349" width="88" height="20" rx="10" fill="#c98a04" fill-opacity=".16"/>
-<text x="114" y="1363" class="label" text-anchor="middle" style="font-size:10px">ALERT</text>
-<text x="194" y="1364" class="mono" >AS16586 returned no ranges. Its number may be wrong, or the network may be</text>
-<text x="194" y="1382" class="mono" >retired</text>
-<path d="M24 1396 H856" class="line"/>
-<g transform="translate(47 1415)"><circle r="9" fill="#c98a04"/><path d="M0 -4.5 V0.8 M0 4.2 V4.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
-<rect x="70" y="1405" width="88" height="20" rx="10" fill="#c98a04" fill-opacity=".16"/>
-<text x="114" y="1419" class="label" text-anchor="middle" style="font-size:10px">ALERT</text>
-<text x="194" y="1420" class="mono" >AS10728 returned no ranges. Its number may be wrong, or the network may be</text>
-<text x="194" y="1438" class="mono" >retired</text>
-<path d="M24 1452 H856" class="line"/>
-<g transform="translate(47 1471)"><circle r="9" fill="#c98a04"/><path d="M0 -4.5 V0.8 M0 4.2 V4.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
-<rect x="70" y="1461" width="88" height="20" rx="10" fill="#c98a04" fill-opacity=".16"/>
-<text x="114" y="1475" class="label" text-anchor="middle" style="font-size:10px">ALERT</text>
-<text x="194" y="1476" class="mono" >AS13644 returned no ranges. Its number may be wrong, or the network may be</text>
-<text x="194" y="1494" class="mono" >retired</text>
-<path d="M24 1508 H856" class="line"/>
-<g transform="translate(47 1527)"><circle r="9" fill="#1a9c55"/><path d="M-4 0.5 L-1.2 3.3 L4.2 -3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
-<rect x="70" y="1517" width="88" height="20" rx="10" fill="#1a9c55" fill-opacity=".16"/>
-<text x="114" y="1531" class="label" text-anchor="middle" style="font-size:10px">FINISH</text>
-<text x="194" y="1532" class="mono" >Succeeded in 28 sec</text>
-<path d="M24 1546 H856" class="rule2" style="stroke-width:1.5"/>
-<text x="440" y="1575" class="small muted" text-anchor="middle">Updated after every run · Times are Eastern</text>
+<text x="194" y="1214" class="mono" >AS1239 returned no ranges. Its number may be wrong, or the network may be</text>
+<text x="194" y="1232" class="mono" >retired</text>
+<path d="M24 1246 H856" class="line"/>
+<g transform="translate(47 1265)"><circle r="9" fill="#c98a04"/><path d="M0 -4.5 V0.8 M0 4.2 V4.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="70" y="1255" width="88" height="20" rx="10" fill="#c98a04" fill-opacity=".16"/>
+<text x="114" y="1269" class="label" text-anchor="middle" style="font-size:10px">ALERT</text>
+<text x="194" y="1270" class="mono" >AS32997 returned no ranges. Its number may be wrong, or the network may be</text>
+<text x="194" y="1288" class="mono" >retired</text>
+<path d="M24 1302 H856" class="line"/>
+<g transform="translate(47 1321)"><circle r="9" fill="#c98a04"/><path d="M0 -4.5 V0.8 M0 4.2 V4.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="70" y="1311" width="88" height="20" rx="10" fill="#c98a04" fill-opacity=".16"/>
+<text x="114" y="1325" class="label" text-anchor="middle" style="font-size:10px">ALERT</text>
+<text x="194" y="1326" class="mono" >AS16586 returned no ranges. Its number may be wrong, or the network may be</text>
+<text x="194" y="1344" class="mono" >retired</text>
+<path d="M24 1358 H856" class="line"/>
+<g transform="translate(47 1377)"><circle r="9" fill="#c98a04"/><path d="M0 -4.5 V0.8 M0 4.2 V4.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="70" y="1367" width="88" height="20" rx="10" fill="#c98a04" fill-opacity=".16"/>
+<text x="114" y="1381" class="label" text-anchor="middle" style="font-size:10px">ALERT</text>
+<text x="194" y="1382" class="mono" >AS10728 returned no ranges. Its number may be wrong, or the network may be</text>
+<text x="194" y="1400" class="mono" >retired</text>
+<path d="M24 1414 H856" class="line"/>
+<g transform="translate(47 1433)"><circle r="9" fill="#c98a04"/><path d="M0 -4.5 V0.8 M0 4.2 V4.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="70" y="1423" width="88" height="20" rx="10" fill="#c98a04" fill-opacity=".16"/>
+<text x="114" y="1437" class="label" text-anchor="middle" style="font-size:10px">ALERT</text>
+<text x="194" y="1438" class="mono" >AS13644 returned no ranges. Its number may be wrong, or the network may be</text>
+<text x="194" y="1456" class="mono" >retired</text>
+<path d="M24 1470 H856" class="line"/>
+<g transform="translate(47 1489)"><circle r="9" fill="#1a9c55"/><path d="M-4 0.5 L-1.2 3.3 L4.2 -3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="70" y="1479" width="88" height="20" rx="10" fill="#1a9c55" fill-opacity=".16"/>
+<text x="114" y="1493" class="label" text-anchor="middle" style="font-size:10px">FINISH</text>
+<text x="194" y="1494" class="mono" >Succeeded in 44 sec</text>
+<path d="M24 1508 H856" class="rule2" style="stroke-width:1.5"/>
+<text x="440" y="1537" class="small muted" text-anchor="middle">Updated after every run · Times are Eastern</text>
 </svg>
